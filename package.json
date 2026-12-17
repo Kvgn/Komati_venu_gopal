@@ -1,0 +1,20 @@
+{
+  "name": "venugopal-portfolio-cms",
+  "version": "2.0.0",
+  "description": "Dynamic professional portfolio and Admin CMS for Komati Venugopal",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.7"
+  }
+}

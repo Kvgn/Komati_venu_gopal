@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
+  <title>Admin CMS — Portfolio Management</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <!-- Login Gate -->
+  <main id="login-view" class="login-shell" hidden>
+    <div class="card login-card">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true">KV</span>
+        <div>
+          <p class="section-kicker">Portfolio CMS</p>
+          <h1>Admin Sign In</h1>
+        </div>
+      </div>
+      <p class="project-summary">Sign in to manage projects, experience, skills, media uploads, and publish updates.</p>
+
+      <form id="login-form" class="contact-form" novalidate>
+        <div class="form-field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+        </div>
+
+        <div class="form-field">
+          <label for="login-password">Password</label>
+          <div class="password-row">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" id="toggle-login-pw" class="button button-secondary button-sm" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" id="login-submit" class="button button-primary">Sign In to Dashboard</button>
+        <p id="login-error" class="form-status error" role="alert"></p>
+      </form>
+
+      <p class="login-back"><a href="/">← Return to Public Portfolio</a></p>
+    </div>
+  </main>
+
+  <!-- Authenticated Admin Workspace -->
+  <div id="admin-shell" class="admin-shell" hidden>
+    <header class="admin-topbar">
+      <div class="admin-topbar-left">
+        <button type="button" id="mobile-menu-btn" class="icon-button mobile-only" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="admin-sidebar">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+        <a href="/admin" class="brand">
+          <span class="brand-mark" aria-hidden="true">KV</span>
+          <span class="brand-text">Portfolio CMS</span>
+        </a>
+        <span id="draft-status-pill" class="status-pill">Checking…</span>
+      </div>
+
+      <div class="admin-topbar-actions">
+        <button type="button" id="preview-btn" class="button button-secondary button-sm">Live Preview</button>
+        <button type="button" id="publish-btn" class="button button-primary button-sm">Publish Live</button>
+        <a href="/" target="_blank" rel="noopener noreferrer" class="button button-ghost button-sm">View Site</a>
+        <button type="button" id="theme-toggle" class="icon-button theme-toggle" aria-live="off">
+          <span class="theme-option theme-to-dark">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+          <span class="theme-option theme-to-light">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
+        </button>
+        <button type="button" id="logout-btn" class="button button-ghost button-sm">Log Out</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <aside id="admin-sidebar" class="admin-sidebar" aria-label="CMS Sections">
+        <nav class="sidebar-nav" aria-label="Dashboard panels">
+          <button type="button" class="nav-tab active" data-panel="overview">Overview &amp; Analytics</button>
+          <button type="button" class="nav-tab" data-panel="profile">Profile, Bio &amp; SEO</button>
+          <button type="button" class="nav-tab" data-panel="sections">Sections &amp; Order</button>
+          <button type="button" class="nav-tab" data-panel="projects">Projects</button>
+          <button type="button" class="nav-tab" data-panel="skills">Skills</button>
+          <button type="button" class="nav-tab" data-panel="experiences">Work Experience</button>
+          <button type="button" class="nav-tab" data-panel="education">Education</button>
+          <button type="button" class="nav-tab" data-panel="certifications">Certifications</button>
+          <button type="button" class="nav-tab" data-panel="achievements">Achievements</button>
+          <button type="button" class="nav-tab" data-panel="services">Services</button>
+          <button type="button" class="nav-tab" data-panel="testimonials">Testimonials</button>
+          <button type="button" class="nav-tab" data-panel="media">Media Library</button>
+          <button type="button" class="nav-tab" data-panel="messages">Messages <span id="unread-badge" class="badge-count" hidden>0</span></button>
+          <button type="button" class="nav-tab" data-panel="settings">Backup &amp; Security</button>
+        </nav>
+      </aside>
+
+      <main id="admin-main" class="admin-main" tabindex="-1">
+        <!-- Dynamic panel container -->
+        <div id="admin-panel-root"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Live Preview Modal -->
+  <dialog id="preview-dialog" class="preview-dialog" closedby="any" aria-labelledby="preview-dialog-title">
+    <div class="preview-dialog-shell">
+      <div class="preview-dialog-bar">
+        <h1 id="preview-dialog-title">Live Draft Preview</h1>
+        <div class="preview-dialog-controls">
+          <button type="button" id="preview-desktop-btn" class="filter-chip" aria-pressed="true">Desktop</button>
+          <button type="button" id="preview-mobile-btn" class="filter-chip" aria-pressed="false">Mobile (390px)</button>
+          <button type="button" id="preview-refresh-btn" class="button button-secondary button-sm">Refresh</button>
+          <button type="button" id="preview-publish-btn" class="button button-primary button-sm">Publish Live</button>
+          <form method="dialog">
+            <button type="submit" class="button button-ghost button-sm">Close</button>
+          </form>
+        </div>
+      </div>
+      <div class="preview-frame-wrap" id="preview-frame-wrap">
+        <iframe id="preview-iframe" title="Portfolio Draft Preview" src="about:blank"></iframe>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Delete Confirmation Dialog -->
+  <dialog id="confirm-dialog" closedby="any" aria-labelledby="confirm-title">
+    <div class="dialog-shell">
+      <h1 id="confirm-title">Confirm Delete</h1>
+      <p id="confirm-message" class="dialog-summary">Are you sure you want to delete this item? This action cannot be undone.</p>
+      <form method="dialog" class="dialog-footer">
+        <button type="submit" value="cancel" class="button button-secondary" autofocus>Cancel</button>
+        <button type="submit" value="confirm" id="confirm-ok-btn" class="button button-danger">Delete</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Item Editor Dialog -->
+  <dialog id="editor-dialog" class="editor-dialog" closedby="closerequest" aria-labelledby="editor-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="editor-title">Edit Item</h1>
+        <form method="dialog">
+          <button type="submit" class="icon-button" aria-label="Close editor">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <form id="editor-form" class="contact-form"></form>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
